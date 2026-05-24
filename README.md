@@ -10,8 +10,7 @@ The system leverages a Convolutional Neural Network (CNN) trained on custom hand
 
 *   **Custom Line Segmentation**: Segments handwritten paragraph images into individual lines dynamically using image processing contours (Otsu's thresholding, Gaussian blur, and morphological closing).
 *   **Deep Learning CNN Classifier**: Standardized 3-layer Convolutional Neural Network (Conv2D -> MaxPooling -> Dropout -> Dense) optimized with the Adam optimizer for high classification accuracy.
-*   **Heuristic Verification & Consensus Decision Logic**:
-    *   **Anti-Spoof/Non-Handwriting Filter**: Rejects images with fewer than 20 segmented lines to ensure a full paragraph is supplied.
+*   **Consensus Decision Logic**:
     *   **Majority Vote Consensus**: Aggregates the writer prediction of each individual line; the top predicted writer must win at least **60%** of all line votes.
     *   **Confidence Guardrail**: Verifies that the average prediction confidence score for the selected writer is at least **0.6 (60%)** to prevent false matches.
 *   **Premium Web UI**:
@@ -82,19 +81,6 @@ python app.py
 
 ## 🔬 How It Works (Technical Breakdown)
 
-```mermaid
-graph TD
-    A[Upload Handwriting Paragraph Image] --> B[Line Segmentation via LineSegmentor]
-    B --> C{Line Count >= 20?}
-    C -- No --> D[Output: 'This image is not Handwriting']
-    C -- Yes --> E[Preprocess Each Line image to 64x64 Grayscale & Normalize]
-    E --> F[Run Inference via CNN Model handwriting_model.keras]
-    F --> G[Aggregate Predictions & Calculate Highest Vote Class]
-    G --> H{Vote share >= 60% & Avg Confidence >= 0.6?}
-    H -- No --> I[Output: 'Person is not identified']
-    H -- Yes --> J[Output: Identified Writer & Average Confidence]
-```
-
 ### 1. Line Segmentation (`LineSegmentor`)
 Before the CNN analyzes the writing, the paragraph must be segmented into lines:
 *   **Denoising & Binarization**: Applies a 5x5 Gaussian blur to clear noise and performs Otsu's thresholding (`cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU`) to isolate handwritten strokes.
@@ -117,7 +103,6 @@ The deep neural network classifier (`handModel.py`) consists of the following la
 
 ### 3. Voting & Decision Thresholds
 Standard handwriting classification can suffer from noise on individual lines. To combat this, `handtest.py` enforces a **Consensus Policy**:
-*   **Minimum Lines**: If an image yields fewer than 20 segmented line slices, the model suspects it's not a paragraph or is corrupted, returning `"This image is not Handwriting"`.
 *   **Consensus Guard**: The system accumulates prediction counts for all extracted lines. The class with the highest votes is selected, but it must comprise at least **60%** of total lines (votes >= total * 0.6).
 *   **Confidence Guard**: The average softmax confidence of the winning class across the lines it won must be >= 0.6.
 *   If either threshold is failed, the system outputs `"Person is not identified"` to prevent false identification.
