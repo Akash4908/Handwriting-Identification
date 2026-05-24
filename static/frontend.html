@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writer Identification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+    <style>
+        @keyframes scan {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        @keyframes scanning {
+            0% { color: #ffcc00; }
+            50% { color: #fff; }
+            100% { color: #ffcc00; }
+        }
+
+        .scan-line {
+            animation: scan 0s infinite;
+        }
+
+        .scan-effect {
+            animation: scanning 3s infinite;
+        }
+        #result-message{
+            font-weight:bold;
+            color:white;
+            font-height:2em;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Navigation Bar -->
+    <nav class="bg-gray-800 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a class="text-white text-2xl font-bold" href="#">My Website</a>
+            <div class="space-x-4">
+                <a class="text-gray-300 hover:text-white" href="#home">Home</a>
+                <a class="text-gray-300 hover:text-white" href="#about">About Us</a>
+                <a class="text-gray-300 hover:text-white" href="#contact">Contact Us</a>
+               <!-- <a class="text-gray-300 hover:text-white" href="#feedback">Feedback</a>-->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section with Writer Identification -->
+    <section class="py-12 bg-cover bg-center" id="home" style="background-image: url('https://media1.giphy.com/media/6Do13TV1OfOF2/giphy.gif?cid=6c09b952ltekem8my5m50mompimh1zmy175zq9pnbphp7fk8&ep=v1_internal_gif_by_id&rid=giphy.gif&ct=g ');">
+        <div class="container mx-auto text-center bg-black bg-opacity-70 rounded-lg p-8 w-full max-w-md mx-auto">
+            <h2 class="text-3xl font-bold text-white mb-4">Writer Identification</h2>
+            <p class="text-gray-300 text-lg mb-6">Upload an image to identify the writer.</p>
+
+            <div class="bg-white bg-opacity-20 rounded-lg p-8 text-center">
+                <img alt="Anime-style writer image with a hand writing in a notebook" class="w-36 h-36 mx-auto rounded-full mb-4" src="https://storage.googleapis.com/a1aa/image/HniDwtOVzPpxChZBaY3rQW9GUhMBf1bLmhJDWNfhCFo2PE4TA.jpg"/>
+                <h1 class="text-3xl font-bold text-white mb-2">Writer Identification</h1>
+                <h2 class="text-xl text-gray-300 mb-6">Upload the Image</h2>
+
+                <!-- File Upload Section -->
+                <div class="upload-box mb-6">
+                    <label class="bg-green-500 text-white py-2 px-4 rounded cursor-pointer text-lg" for="file-input">Choose an Image</label>
+                    <input accept="image/*" class="hidden" id="file-input" type="file"/>
+                </div>
+
+                <div class="image-container relative" id="image-container" style="display: none;">
+                    <img alt="Uploaded Image" class="uploaded-image max-w-full max-h-72 rounded-lg" id="uploaded-image" src="" />
+                </div>
+
+                <div class="scan-effect text-yellow-400 text-lg mt-4" id="scan-effect" style="display: none;">Scanning...</div>
+
+                <!-- Scan Lines -->
+                <div class="scan-lines absolute inset-0 pointer-events-none" id="scan-lines" style="display: none;">
+                    <div class="scan-line absolute w-full h-1 bg-white bg-opacity-50 animate-scan" style="animation-delay: 0s;"></div>
+                    <div class="scan-line absolute w-full h-1 bg-white bg-opacity-50 animate-scan" style="animation-delay: 0.5s;"></div>
+                    <div class="scan-line absolute w-full h-1 bg-white bg-opacity-50 animate-scan" style="animation-delay: 1s;"></div>
+                </div>
+
+                <!-- Result Box -->
+                <div class="result-box mt-6" id="result-box" style="display: none;">
+                    <div class="result py-2 px-4 rounded text-lg" id="result-message"></div>
+                    <div class="accuracy mt-2 text-lg font-bold" id="accuracy"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="py-12 bg-gray-200" id="about">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">About Us</h2>
+            <p class="text-gray-700 text-lg">We are a company dedicated to providing the best services for writer identification and more. Our team is composed of experts in the field, and we use the latest technology to ensure accuracy and reliability.</p>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section class="py-12 bg-white" id="contact">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Contact Us</h2>
+            <p class="text-gray-700 text-lg">Feel free to reach out to us with any questions or concerns. We are here to help!</p>
+            <form class="mt-8 space-y-4">
+                <input class="w-full p-2 border border-gray-300 rounded" placeholder="Your Name" type="text"/>
+                <input class="w-full p-2 border border-gray-300 rounded" placeholder="Your Email" type="email"/>
+                <textarea class="w-full p-2 border border-gray-300 rounded" placeholder="Your Message"></textarea>
+                <button class="bg-blue-500 text-white py-2 px-4 rounded" type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Feedback Section
+    <section class="py-12 bg-gray-200" id="feedback">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Feedback</h2>
+            <p class="text-gray-700 text-lg">We value your feedback. Please let us know how we can improve our services.</p>
+            <form class="mt-8 space-y-4">
+                <input class="w-full p-2 border border-gray-300 rounded" placeholder="Your Name" type="text"/>
+                <input class="w-full p-2 border border-gray-300 rounded" placeholder="Your Email" type=email/>
+                <textarea class='w-full p-[border border-gray] rounded' placeholder='Your Feedback'></textarea>
+
+                <button type='submit'class='bg-green' >Submit Feedback</button>
+            </form>
+         </div>
+     </section>
+     -->
+     <!-- JavaScript for Image Upload Handling -->
+     <script>
+         // JavaScript for handling image upload and prediction
+         //document.getElementById("file-input").addEventListener("change", function(event) {
+             //const file = event.target.files[0];
+             //if (file) {
+                 //const reader = new FileReader();
+                 //reader.onload = function(e) {
+                     //document.getElementById("uploaded-image").src = e.target.result;
+                     //document.getElementById("image-container").style.display = "block";
+                     //document.getElementById("scan-effect").style.display = "block";
+                     //document.getElementById("scan-lines").style.display = "block";
+                     //document.getElementById("result-box").style.display = "white"; // Hide result box initially
+                 //};
+                 //reader.readAsDataURL(file);
+             //}
+         //});
+
+        document.getElementById("file-input").addEventListener("change", function(event) {
+            const file = event.target.files[0];
+
+            if (file) {
+                // Clear previous results
+                document.getElementById("uploaded-image").src = "";
+                document.getElementById("result-message").innerText = "";
+                document.getElementById("accuracy").innerText = "";
+                document.getElementById("result-box").style.display = "none";
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById("uploaded-image").src = e.target.result;
+                    document.getElementById("image-container").style.display = "block";
+                    document.getElementById("scan-effect").style.display = "block";
+                    document.getElementById("scan-lines").style.display = "block";
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+         function uploadImage() {
+             const formData = new FormData();
+             const file = document.getElementById("file-input").files[0];
+             formData.append("file", file);
+
+             fetch("/upload", { // Update endpoint to match Flask route
+                 method: "POST",
+                 body: formData,
+             })
+             .then(response => response.json())
+             .then(data => {
+                 document.getElementById("scan-effect").style.display = "none"; // Hide scanning effect
+                 document.getElementById("scan-lines").style.display = "none"; // Hide scan lines
+
+                 if (data.prediction) {
+                     document.getElementById("result-message").innerText = data.prediction;
+                     document.getElementById("accuracy").innerText = data.accuracy ? `Accuracy: ${data.accuracy}%` : '';
+                 } else {
+                     document.getElementById("result-message").innerText = data.error || "An error occurred.";
+                 }
+
+                 document.getElementById("result-box").style.display = "block"; // Show result box
+             })
+             .catch(error => {
+                 console.error("Error:", error);
+                 document.getElementById("result-message").innerText = "An error occurred.";
+             });
+         }
+
+         // Automatically upload image after selection
+         document.getElementById("file-input").addEventListener("change", function() {
+             uploadImage();
+         });
+     </script>
+
+</body>
+</html>
